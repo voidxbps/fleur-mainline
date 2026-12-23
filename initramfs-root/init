@@ -1,0 +1,17 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+
+echo "FLEUR7_INIT_START" > /dev/kmsg
+mkdir -p /newroot
+mount -t ext4 -o rw /dev/block/sdc7 /newroot 2>/dev/null
+rc=$?
+echo "FLEUR7_ROOT_RC=$rc" > /dev/kmsg
+echo "FLEUR7_ROOT_RC=$rc $(date)" > /newroot/fleur7-root-marker 2>/dev/null
+sync
+if [ "$rc" -eq 0 ]; then
+	exec /bin/busybox switch_root /newroot /usr/lib/systemd/systemd
+fi
+while :; do sleep 3600; done

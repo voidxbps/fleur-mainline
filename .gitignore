@@ -1,0 +1,111 @@
+# ============================================================
+# fleur mainline bring-up — .gitignore
+# Text sources, docs, patches and configs are tracked.
+# Firmware, dumps, build outputs, vendor trees and secrets are not.
+# ============================================================
+
+# --- Secrets / credentials / device-unique data ---------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+id_rsa*
+id_ed25519*
+*.p12
+*.kdbx
+.npmrc
+.netrc
+*credentials*
+*hwparam*.json
+
+# --- Large trees (kept on the workstation only) ----------------
+/kernel/
+/rom/
+/backup-fleur/
+/arch/
+/mtk-venv/
+/mtkclient/
+/sysroot/
+/debs/
+/gentoo-ref/
+/backups/
+/tmp/
+/proc/
+/sys/
+/dev/
+/.perch/
+
+# --- Firmware, images, archives, packages ---------------------
+*.img
+*.img.gz
+*.bin
+*.gz
+*.xz
+*.zst
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.deb
+*.rpm
+*.apk
+*.jar
+*.pdf
+*.o
+*.a
+*.ko
+*.so
+*.so.*
+*.exe
+*.class
+*.pyc
+__pycache__/
+*.log
+
+# --- Build artifacts / caches ---------------------------------
+/build/
+/dist/
+/out/
+.cache/
+.pytest_cache/
+node_modules/
+vendor/
+.venv/
+venv/
+
+# --- Boot images & dumps at repo root -------------------------
+/boot-*.img
+/stock-*.dtb
+/stock-*.dts
+initramfs.cpio.gz
+*.cpio
+*.cpio.gz
+
+# --- work/ allowlist: scripts, probe sources, board DTS ------
+/work/*
+!/work/*.sh
+!/work/*.c
+!/work/stock-musb13.dts
+!/work/stock.dts
+!/work/stock-musb13-sfb.dtb
+
+# --- tools/ allowlist -----------------------------------------
+/tools/*
+!/tools/avbtool.py
+
+# --- initramfs allowlist --------------------------------------
+/initramfs/*
+!/initramfs/init
+/initramfs-root/*
+!/initramfs-root/init
+
+# --- editor / OS junk ----------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
